@@ -1,67 +1,90 @@
 <template>
-  <section class="home-section fade-in">
-    <!-- HERO AREA -->
-    <div class="hero">
-      <h1 class="hero-title">🍎 FRUITY AI DASHBOARD</h1>
-      <p class="hero-subtitle">
-        Identify fruits, analyze nutrition, and optimize your weekly diet — all in one place.
-      </p>
-      <button class="detect-btn" @click="$router.push('/detect')">
-        <span>🔍 Identify a Fruit</span>
-      </button>
-    </div>
+  <div class="home-wrapper">
+    <!-- 🌊 3D Background -->
+    <Background3D />
 
-    <!-- MAIN SECTIONS -->
-    <div class="section-grid">
-      <!-- Detection Section -->
-      <div class="section-card hoverable" @click="$router.push('/detect')">
-        <div class="section-header">
-          <h2>Latest Detection</h2>
-          <div class="bar"></div>
-        </div>
-        <p>View your most recent fruit scans and their freshness levels.</p>
+    <section class="home-section fade-in">
+      <!-- HERO AREA -->
+      <div class="hero">
+        <h1 class="hero-title">🍎 FRUITY AI DASHBOARD</h1>
+        <p class="hero-subtitle">
+          Identify fruits, analyze nutrition, and optimize your weekly diet — all in one place.
+        </p>
+        <button class="detect-btn" @click="$router.push('/detect')">
+          <span>🔍 Start Fruity</span>
+        </button>
       </div>
 
-      <!-- Nutrition Section -->
-      <div class="section-card hoverable" @click="$router.push('/nutrition')">
-        <div class="section-header">
-          <h2>Nutrition Insights</h2>
-          <div class="bar"></div>
+      <!-- MAIN SECTIONS -->
+      <div class="section-grid">
+        <!-- Detection Section -->
+        <div class="section-card hoverable" @click="$router.push('/detect')">
+          <div class="section-header">
+            <h2>Latest Detection</h2>
+            <div class="bar"></div>
+          </div>
+          <p>View your most recent fruit scans and their freshness levels.</p>
         </div>
-        <p>Quickly check calories, vitamins, and other nutrient values.</p>
+
+        <!-- Nutrition Section -->
+        <div class="section-card hoverable" @click="$router.push('/nutrition')">
+          <div class="section-header">
+            <h2>Nutrition Insights</h2>
+            <div class="bar"></div>
+          </div>
+          <p>Quickly check calories, vitamins, and other nutrient values.</p>
+        </div>
+
+        <!-- Weekly Plan Section -->
+        <div class="section-card hoverable" @click="$router.push('/weekly')">
+          <div class="section-header">
+            <h2>Weekly Plan</h2>
+            <div class="bar"></div>
+          </div>
+          <p>Plan your fruit intake throughout the week for optimal health.</p>
+        </div>
       </div>
 
-      <!-- Weekly Plan Section -->
-      <div class="section-card hoverable" @click="$router.push('/weekly')">
-        <div class="section-header">
-          <h2>Weekly Plan</h2>
-          <div class="bar"></div>
-        </div>
-        <p>Plan your fruit intake throughout the week for optimal health.</p>
+      <!-- FOOTER STATS -->
+      <div class="footer-bar">
+        <div class="status-dot"></div>
+        <span>FRUITY -- v5.3</span>
+        <div class="divider"></div>
+        <span class="right">Fruity</span>
       </div>
-    </div>
-
-    <!-- FOOTER STATS -->
-    <div class="footer-bar">
-      <div class="status-dot"></div>
-      <span>FRUITY Engine v2.3 — Active</span>
-      <div class="divider"></div>
-      <span class="right">© 2025 Fruity Labs</span>
-    </div>
-  </section>
+    </section>
+  </div>
 </template>
 
 <script setup>
+import Background3D from "./Background3D.vue";
 </script>
 
 <style scoped>
+.home-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Make sure 3D animation stays behind everything */
+.home-wrapper canvas,
+.home-wrapper .bg-3d {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+/* MAIN SECTION */
 .home-section {
-  background: radial-gradient(circle at top, #121a1e, #0a0f12);
+  background: transparent; /* ✅ So 3D animation is visible behind */
   min-height: 100vh;
   padding: 60px 80px;
   color: #dbeef2;
   font-family: "Inter", sans-serif;
   position: relative;
+  z-index: 2; /* Keeps UI on top of 3D canvas */
   overflow: hidden;
 }
 
@@ -76,6 +99,7 @@
   color: #e0f7fa;
   font-weight: 700;
   text-transform: uppercase;
+  text-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
 }
 .hero-subtitle {
   color: #90a4ae;
@@ -109,8 +133,8 @@
 /* SECTION CARD */
 .section-card {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  border: 10px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
   padding: 28px;
   transition: all 0.3s ease;
   position: relative;
@@ -131,7 +155,7 @@
   color: #b2ebf2;
 }
 .bar {
-  height: 3px;
+  height: 9px;
   width: 60px;
   background: linear-gradient(90deg, #00bcd4, transparent);
   border-radius: 10px;
@@ -159,6 +183,7 @@
   font-size: 13px;
   color: #bfeef4;
   backdrop-filter: blur(8px);
+  z-index: 3;
 }
 .status-dot {
   width: 8px;
@@ -169,8 +194,14 @@
   animation: pulse 2s infinite ease-in-out;
 }
 @keyframes pulse {
-  0%,100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.4); opacity: 1; }
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
 }
 .divider {
   width: 1px;
@@ -189,7 +220,13 @@
   animation: fadeIn 0.6s ease;
 }
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 </style>

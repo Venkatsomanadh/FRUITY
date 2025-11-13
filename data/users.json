@@ -1,0 +1,8 @@
+{
+  "Lokku": {
+    "username": "Lokku",
+    "password_hash": "scrypt:32768:8:1$R6Pr6bw49qhhZnYd$4281ae5e45cb27f3825a576d172b8e9bd2c7a463f6827b253113cff48ab4551e617c1bb9af8a7b554f427f44de78153721f26bd3a53d09ca4ae695807776df0a",
+    "email": "praveenlokku9@gmail.com",
+    "created_at": "2025-11-11T11:04:06.574938"
+  }
+}
